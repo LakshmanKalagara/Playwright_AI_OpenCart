@@ -1,0 +1,21 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/reports/
+/custom-report/
+/allure-results/
+/dist/
+
+# Environment and credential files
+/.env*
+/testdata/opencart_logindata.csv
+/testdata/opencart_logindata.xlsx
+
+# Local assistant configuration
+/.claude/
+/.commandcode/

@@ -1,0 +1,32 @@
+[
+    {
+        "testName":  "Valid login",
+        "email":  "",
+        "password":  "",
+        "expected":  "success"
+    },
+    {
+        "testName":  "Invalid login",
+        "email":  "invalid@example.invalid",
+        "password":  "not-a-valid-password",
+        "expected":  "failure"
+    },
+    {
+        "testName":  "Invalid login",
+        "email":  "",
+        "password":  "not-a-valid-password",
+        "expected":  "failure"
+    },
+    {
+        "testName":  "Invalid login",
+        "email":  "invalid@example.invalid",
+        "password":  "",
+        "expected":  "failure"
+    },
+    {
+        "testName":  "Invalid login",
+        "email":  "",
+        "password":  "",
+        "expected":  "failure"
+    }
+]
