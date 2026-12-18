@@ -36,6 +36,7 @@ test('End-to-End Shopping Flow test @master @sanity @regression @end-to-end @web
     const firstName = RandomDataUtil.getFirstName();
     const lastName = RandomDataUtil.getLastName();
     const email = RandomDataUtil.getEmail();
+    const telephone = RandomDataUtil.getPhoneNumber();
     const password = RandomDataUtil.getPassword();
     const productName = 'MacBook';
     const quantity = '1';
@@ -50,7 +51,9 @@ test('End-to-End Shopping Flow test @master @sanity @regression @end-to-end @web
         await registerPage.enterFirstName(firstName);
         await registerPage.enterLastName(lastName);
         await registerPage.enterEmail(email);
+        await registerPage.enterTelephoneIfPresent(telephone);
         await registerPage.enterPassword(password);
+        await registerPage.enterPasswordConfirmationIfPresent(password);
         await registerPage.acceptPrivacyPolicy();
         await registerPage.clickContinue();
     });

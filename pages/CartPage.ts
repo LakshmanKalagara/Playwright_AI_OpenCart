@@ -17,11 +17,10 @@ export class CartPage {
         this.productRow = page.getByRole('row').filter({ has: page.locator('a[href*="product_id"]') });
         this.txtProductName = this.productRow.locator('a').filter({ hasText: /\S/ }).first();
         this.txtProductQuantity = this.productRow.getByRole('textbox');
-        this.txtProductPrice = this.productRow.getByRole('cell').nth(3);
-        this.txtCartTotal = page.getByRole('row')
-            .filter({ has: page.getByText('Total', { exact: true }) })
-            .getByRole('cell')
-            .last();
+        this.txtProductPrice = this.productRow.getByRole('cell').nth(4);
+        this.txtCartTotal = page.getByRole('table').last()
+            .getByRole('row').last()
+            .getByRole('cell').last();
     }
 
     /**

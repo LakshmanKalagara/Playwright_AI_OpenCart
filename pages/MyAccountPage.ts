@@ -19,12 +19,7 @@ export class MyAccountPage {
      * @returns Promise<boolean> - true if the My Account page is visible
      */
     async isMyAccountPageExists(): Promise<boolean> {
-        try {
-            return await this.page.locator('main').getByRole('heading', { name: 'My Account', exact: true }).isVisible();
-        } catch (error) {
-            console.log(`Error checking My Account page: ${error}`);
-            return false;
-        }
+        return await this.page.getByRole('heading', { name: 'My Account', exact: true }).first().isVisible();
     }
 
     /**

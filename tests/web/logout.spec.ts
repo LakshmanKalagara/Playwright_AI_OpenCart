@@ -22,6 +22,7 @@ test('Logout Flow test @master @sanity @web', async ({ homePage, registerPage, m
     const firstName = RandomDataUtil.getFirstName();
     const lastName = RandomDataUtil.getLastName();
     const email = RandomDataUtil.getEmail();
+    const telephone = RandomDataUtil.getPhoneNumber();
     const password = RandomDataUtil.getPassword();
 
     await test.step('1) Navigate to the application', async () => {
@@ -34,7 +35,9 @@ test('Logout Flow test @master @sanity @web', async ({ homePage, registerPage, m
         await registerPage.enterFirstName(firstName);
         await registerPage.enterLastName(lastName);
         await registerPage.enterEmail(email);
+        await registerPage.enterTelephoneIfPresent(telephone);
         await registerPage.enterPassword(password);
+        await registerPage.enterPasswordConfirmationIfPresent(password);
         await registerPage.acceptPrivacyPolicy();
         await registerPage.clickContinue();
         await expect.poll(() => registerPage.isRegistrationSuccessMessageVisible()).toBeTruthy();

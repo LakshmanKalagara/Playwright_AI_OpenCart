@@ -8,7 +8,7 @@ export class HomePage {
     private readonly page: Page;
 
     // Locators
-    private readonly btnMyAccount: Locator;
+    private readonly lnkMyAccount: Locator;
     private readonly lnkRegister: Locator;
     private readonly lnkLogin: Locator;
     private readonly txtSearch: Locator;
@@ -19,19 +19,19 @@ export class HomePage {
         this.page = page;
 
         // Initialize locators with CSS selectors
-        this.btnMyAccount = page.getByRole('button', { name: 'My Account' });
+        this.lnkMyAccount = page.getByRole('link', { name: /My Account/ }).first();
         this.lnkRegister = page.getByRole('link', { name: 'Register' });
         this.lnkLogin = page.getByRole('link', { name: 'Login' });
         this.txtSearch = page.getByRole('textbox', { name: 'Search' });
-        this.lnkShoppingCart = page.getByRole('link', { name: 'Shopping Cart', exact: true }).last();
+        this.lnkShoppingCart = page.getByRole('link', { name: /Shopping Cart/ }).first();
         this.lnkMacBook = page.getByRole('link', { name: 'MacBook' }).first();
     }
 
     /**
-     * Clicks the My Account button to reveal the dropdown menu
+     * Opens the My Account dropdown menu
      */
     async clickMyAccount(): Promise<void> {
-        await this.btnMyAccount.click();
+        await this.lnkMyAccount.click();
     }
 
     /**
@@ -39,7 +39,7 @@ export class HomePage {
      * @returns Promise<boolean> - true if the Logout option is visible
      */
     async isAuthenticatedAccountNavigationVisible(): Promise<boolean> {
-        await this.btnMyAccount.click();
+        await this.lnkMyAccount.click();
         return await this.page.getByRole('link', { name: 'Logout', exact: true }).first().isVisible();
     }
 
@@ -67,6 +67,7 @@ export class HomePage {
      */
     async clickRegister(): Promise<RegisterPage> {
         await this.lnkRegister.click();
+        await this.page.getByRole('heading', { name: 'Register Account', exact: true }).waitFor({ state: 'visible' });
         return new RegisterPage(this.page);
     }
 
@@ -86,6 +87,7 @@ export class HomePage {
     async enterSearchTerm(searchTerm: string): Promise<void> {
         await this.txtSearch.fill(searchTerm);
         await this.txtSearch.press('Enter');
+        await this.page.waitForURL(/route=product\/search/);
     }
 
     /**
@@ -103,6 +105,7 @@ export class HomePage {
      */
     async clickMacBook(): Promise<ProductPage> {
         await this.lnkMacBook.click();
+        await this.page.getByRole('heading', { name: 'MacBook', exact: true }).waitFor({ state: 'visible' });
         return new ProductPage(this.page);
     }
 }

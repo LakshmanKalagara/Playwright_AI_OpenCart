@@ -21,7 +21,7 @@ export class RegisterPage {
         this.txtLastName = page.getByPlaceholder('Last Name');
         this.txtEmail = page.getByPlaceholder('E-Mail');
         this.txtTelephone = page.locator('input[name="telephone"]');
-        this.txtPassword = page.getByPlaceholder('Password');
+        this.txtPassword = page.locator('input[name="password"]');
         this.txtPasswordConfirmation = page.locator('input[name="confirm"]');
         this.chkPrivacyPolicy = page.locator('input[name="agree"]');
         this.btnContinue = page.getByRole('button', { name: 'Continue' });
