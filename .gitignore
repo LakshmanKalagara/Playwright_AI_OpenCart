@@ -10,6 +10,7 @@ node_modules/
 /custom-report/
 /allure-results/
 /dist/
+/tests/db/customer-registration-e2e.spec.ts
 
 # Environment and credential files
 /.env*
