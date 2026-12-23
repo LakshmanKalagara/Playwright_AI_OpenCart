@@ -18,7 +18,7 @@ interface CustomerRecord {
     date_added?: string | Date | null;
 }
 
-test('Register customer and verify Admin and database records @master @end-to-end @db', async ({
+test('Register customer and verify Admin and database records @end-to-end @db', async ({
     page,
     homePage,
     registerPage,

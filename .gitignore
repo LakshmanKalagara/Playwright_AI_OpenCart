@@ -1,22 +1,31 @@
 
-# Playwright
+
+#DEPENDENCIES
 node_modules/
+
+#Playwright test artifacts
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Reports 
 /reports/
 /custom-report/
 /allure-results/
 /dist/
 /tests/db/customer-registration-e2e.spec.ts
 
-# Environment and credential files
-/.env*
+# Environment and Secrets
+.env
+
+
 /testdata/opencart_logindata.csv
 /testdata/opencart_logindata.xlsx
 
 # Local assistant configuration
 /.claude/
 /.commandcode/
+.playwright-cli/
+.playwright-mcp/
