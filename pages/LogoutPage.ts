@@ -20,7 +20,11 @@ export class LogoutPage {
      */
     async isLogoutPageExists(): Promise<boolean> {
         try {
-            return await this.page.getByRole('heading', { name: 'Account Logout' }).isVisible();
+            await this.page.getByRole('heading', { name: 'Account Logout', exact: true }).waitFor({
+                state: 'visible',
+                timeout: 15000
+            });
+            return true;
         } catch (error) {
             console.log(`Error checking logout page: ${error}`);
             return false;

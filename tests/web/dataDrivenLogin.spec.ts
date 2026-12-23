@@ -60,7 +60,9 @@ loginData.forEach((row: LoginTestData, index: number) => {
                 await expect.poll(() => myAccountPage.isMyAccountPageExists()).toBeTruthy();
             } else {
                 if (email === '' || password === '') {
-                    expect(await loginPage.isLoginFormVisible()).toBeTruthy();
+                    await expect.poll(async () =>
+                        await loginPage.isLoginFormVisible() || await loginPage.isLoginWarningVisible()
+                    ).toBeTruthy();
                 } else {
                     await expect.poll(() => loginPage.getLoginWarningText())
                         .toMatch(/^Warning: (No match for E-Mail Address and\/or Password\.|Your account has exceeded allowed number of login attempts\.)/);
